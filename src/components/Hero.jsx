@@ -1,11 +1,14 @@
-import React from 'react'
-import { Github, Mail, Linkedin, Instagram, ArrowRight, MapPin } from 'lucide-react'
+import React, { useRef, useEffect } from 'react'
+import { Canvas } from '@react-three/fiber'
+import { Html, OrbitControls, Stars } from '@react-three/drei'
+import * as THREE from 'three'
+import { Github, Mail, MapPin } from 'lucide-react'
 
 const HERO_CONFIG = {
   // ==================== CUSTOMIZE THESE ====================
-  name: 'Jai',                       // your name
-  intro: 'hello, my name is',         // small text above name
-  subtitle: 'Builder · Creator',     // subtitle under name
+  name: 'Jai',
+  intro: 'hello, my name is',
+  subtitle: 'Builder · Creator',
   categories: [
     'Frontend',
     'React',
@@ -14,14 +17,15 @@ const HERO_CONFIG = {
     'Node.js',
     'Open Source',
   ],
-  location: 'India',                 // your location
-  email: '',                         // add your email if you want a contact link
-  github: 'jaishaanth-dev',          // your GitHub username
-  instagram: null,                   // e.g., 'your_handle' or null
-  linkedin: null,                    // e.g., 'your_handle' or null
+  location: 'India',
+  email: '',
+  github: 'jaishaanth-dev',
+  instagram: null,
+  linkedin: null,
   // =========================================================
 
   navLinks: [
+    { label: 'Sound', href: '#sound' },
     { label: 'Home', href: '#top' },
     { label: 'Work', href: '#work' },
     { label: 'About', href: '#about' },
@@ -29,11 +33,62 @@ const HERO_CONFIG = {
   ],
 }
 
+// Three.js Background - subtle rotating torus knot (record-like geometry)
+function RecordBackground() {
+  const meshRef = useRef()
+
+  useEffect(() => {
+    const animate = () => {
+      if (meshRef.current) {
+        meshRef.current.rotation.y += 0.005
+        meshRef.current.rotation.z += 0.002
+        meshRef.current.rotation.x += 0.003
+        requestAnimationFrame(animate)
+      }
+    }
+    animate()
+  }, [])
+
+  return (
+    <mesh ref={meshRef} position={[0, 0, -5]}>
+      <torusKnotGeometry args={[1, 0.3, 100, 16]} />
+      <meshStandardMaterial
+        color="#1a1a1a"
+        wireframe
+        transparent
+        opacity={0.15}
+      />
+    </mesh>
+  )
+}
+
+function CanvasBackground() {
+  return (
+    <Canvas
+      camera={{ position: [0, 0, 6], fov: 45 }}
+      shadows
+      gl={{ antialias: true, alpha: true, preserveDrawingBuffer: true }}
+    >
+      <ambientLight intensity={0.3} />
+      <pointLight position={[10, 10, 10]} intensity={0.5} />
+      <pointLight position={[-10, -10, -10]} intensity={0.3} />
+      <RecordBackground />
+      <Stars radius={100} depth={50} count={150} factor={4} saturation={0} fade speed={1} />
+      <OrbitControls makeDefault enableZoom={false} enableRotate={false} enablePan={false} />
+    </Canvas>
+  )
+}
+
 export default function Hero() {
   return (
     <section className="hero" id="top">
+      {/* Three.js background canvas */}
+      <div className="hero-canvas-wrap">
+        <CanvasBackground />
+      </div>
+
       <nav className="hero-nav">
-        <div className="nav-logo" aria-label="Logo">{HERO_CONFIG.name[0]}</div>
+        <div className="nav-brand">{HERO_CONFIG.name[0]}</div>
         <ul className="nav-links">
           {HERO_CONFIG.navLinks.map((link) => (
             <li key={link.label}>
@@ -42,9 +97,14 @@ export default function Hero() {
           ))}
         </ul>
         <div className="nav-actions">
-          <a href={`https://github.com/${HERO_CONFIG.github}`} target="_blank" rel="noopener noreferrer" className="nav-github">
-            <Github size={18} />
-            <span>GitHub</span>
+          <a
+            href={`https://github.com/${HERO_CONFIG.github}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="nav-github"
+          >
+            <Github size={16} />
+            <span>github.com/{HERO_CONFIG.github}</span>
           </a>
         </div>
       </nav>
@@ -65,31 +125,24 @@ export default function Hero() {
         <div className="hero-contact">
           {HERO_CONFIG.email && (
             <a href={`mailto:${HERO_CONFIG.email}`} className="contact-item">
-              <Mail size={16} />
+              <Mail size={14} />
               <span>{HERO_CONFIG.email}</span>
             </a>
           )}
           {HERO_CONFIG.github && (
-            <a href={`https://github.com/${HERO_CONFIG.github}`} target="_blank" rel="noopener noreferrer" className="contact-item contact-github">
-              <Github size={16} />
+            <a
+              href={`https://github.com/${HERO_CONFIG.github}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-item contact-github"
+            >
+              <Github size={14} />
               <span>github.com/{HERO_CONFIG.github}</span>
-            </a>
-          )}
-          {HERO_CONFIG.instagram && (
-            <a href={`https://instagram.com/${HERO_CONFIG.instagram}`} target="_blank" rel="noopener noreferrer" className="contact-item">
-              <Instagram size={16} />
-              <span>{HERO_CONFIG.instagram}</span>
-            </a>
-          )}
-          {HERO_CONFIG.linkedin && (
-            <a href={`https://linkedin.com/in/${HERO_CONFIG.linkedin}`} target="_blank" rel="noopener noreferrer" className="contact-item">
-              <Linkedin size={16} />
-              <span>{HERO_CONFIG.linkedin}</span>
             </a>
           )}
           {HERO_CONFIG.location && (
             <div className="contact-item contact-location">
-              <MapPin size={16} />
+              <MapPin size={14} />
               <span>{HERO_CONFIG.location}</span>
             </div>
           )}

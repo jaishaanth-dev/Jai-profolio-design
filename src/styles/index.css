@@ -84,68 +84,102 @@ a:hover {
 }
 
 /* ==================== HERO SECTION ==================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #000000;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Hero Section - Full screen with Three.js background */
 .hero {
   min-height: 100vh;
+  width: 100vw;
+  position: relative;
+  overflow: hidden;
+  background: #000000;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 2rem 1rem;
-  background: #ffffff;
-  position: relative;
-  overflow: hidden;
+  padding: 0 1rem;
 }
 
-.hero::before {
-  content: '';
+/* Canvas wrap behind content */
+.hero-canvas-wrap {
   position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: radial-gradient(circle at 50% 50%, #f0f4f8 0%, #ffffff 60%);
-  z-index: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
 }
 
-/* Navigation */
+.hero-canvas-wrap canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+}
+
+/* Navigation - matches reference site top bar */
 .hero-nav {
   position: absolute;
-  top: 2rem;
+  top: 0;
   left: 0;
   right: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 2rem;
-  z-index: 10;
+  padding: 1.5rem 2rem;
+  z-index: 20;
 }
 
-.nav-logo {
-  font-size: 1.5rem;
+.nav-brand {
+  font-size: 1.25rem;
   font-weight: 700;
-  color: #1a1a1a;
+  color: #ffffff;
   letter-spacing: -0.5px;
 }
 
 .nav-links {
   display: flex;
-  gap: 2.5rem;
+  gap: 2rem;
   list-style: none;
 }
 
 .nav-links li a {
-  color: #666;
-  font-size: 0.9rem;
-  font-weight: 500;
-  text-transform: uppercase;
+  color: #888;
+  font-size: 0.85rem;
+  font-weight: 400;
   letter-spacing: 0.5px;
   transition: color 0.3s ease;
+  text-decoration: none;
 }
 
 .nav-links li a:hover {
-  color: #1a1a1a;
-  text-decoration: none;
+  color: #ffffff;
 }
 
 .nav-actions {
@@ -158,74 +192,76 @@ a:hover {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: #666;
-  font-size: 0.85rem;
-  font-weight: 500;
+  color: #888;
+  font-size: 0.8rem;
+  font-weight: 400;
   transition: color 0.3s ease;
-}
-
-.nav-github:hover {
-  color: #1a1a1a;
   text-decoration: none;
 }
 
-/* Hero Content */
+.nav-github:hover {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* Hero Content - centered over canvas */
 .hero-content {
   position: relative;
   z-index: 10;
-  max-width: 800px;
+  max-width: 700px;
 }
 
 .hero-intro {
-  font-size: 0.85rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 3px;
+  letter-spacing: 4px;
   color: #888;
-  margin-bottom: 0.5rem;
+  margin-bottom: 1rem;
   font-weight: 400;
 }
 
 .hero-name {
-  font-size: clamp(2.5rem, 8vw, 5rem);
-  font-weight: 800;
-  color: #1a1a1a;
-  margin: 0.5rem 0 1rem 0;
-  line-height: 1.1;
-  letter-spacing: -2px;
+  font-size: clamp(3rem, 10vw, 6rem);
+  font-weight: 900;
+  color: #ffffff;
+  margin: 0.5rem 0 1.5rem 0;
+  line-height: 1;
+  letter-spacing: -3px;
+  font-style: italic;
 }
 
 .hero-subtitle {
-  font-size: 1.1rem;
+  font-size: 1rem;
   color: #666;
-  margin-bottom: 2.5rem;
-  font-weight: 400;
+  margin-bottom: 3rem;
+  font-weight: 300;
+  letter-spacing: 1px;
 }
 
-/* Categories */
+/* Categories - pill tags like reference site */
 .hero-categories {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
   justify-content: center;
-  margin-bottom: 3rem;
+  margin-bottom: 4rem;
 }
 
 .category-tag {
-  padding: 0.6rem 1.25rem;
-  border: 1px solid #d1d5db;
-  border-radius: 50px;
-  font-size: 0.85rem;
-  color: #4b5563;
-  font-weight: 500;
-  background: #ffffff;
+  padding: 0.5rem 1rem;
+  border: 1px solid #333;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  color: #888;
+  font-weight: 400;
+  background: transparent;
   transition: all 0.3s ease;
   cursor: default;
 }
 
 .category-tag:hover {
-  border-color: #9ca3af;
-  background: #f9fafb;
-  color: #1a1a1a;
+  border-color: #ffffff;
+  color: #ffffff;
 }
 
 /* Contact Info */
@@ -234,20 +270,21 @@ a:hover {
   flex-direction: column;
   gap: 0.75rem;
   align-items: center;
+  margin-top: 2rem;
 }
 
 .contact-item {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  color: #666;
-  font-size: 0.9rem;
+  color: #888;
+  font-size: 0.85rem;
   transition: color 0.3s ease;
+  text-decoration: none;
 }
 
 .contact-item:hover {
-  color: #1a1a1a;
-  text-decoration: none;
+  color: #ffffff;
 }
 
 .contact-item svg {
@@ -255,34 +292,33 @@ a:hover {
 }
 
 .contact-github {
-  color: #24292f;
-  font-weight: 500;
+  color: #888;
+  font-weight: 400;
 }
 
 .contact-github:hover {
-  color: #1a1a1a;
+  color: #ffffff;
   text-decoration: none;
 }
 
 /* Responsive */
 @media (max-width: 640px) {
   .hero-nav {
+    padding: 1rem 1.5rem;
     flex-direction: column;
-    gap: 1.5rem;
-    padding: 1.5rem 1rem;
+    gap: 1rem;
   }
 
   .nav-links {
-    gap: 1.5rem;
+    gap: 1rem;
   }
 
   .nav-actions {
-    flex-direction: column;
-    gap: 0.75rem;
+    gap: 0.5rem;
   }
 
-  .nav-github {
-    justify-content: center;
+  .nav-brand {
+    font-size: 1rem;
   }
 
   .hero-name {
@@ -294,8 +330,8 @@ a:hover {
   }
 
   .category-tag {
-    padding: 0.5rem 1rem;
-    font-size: 0.8rem;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.75rem;
   }
 
   .hero-contact {
@@ -303,6 +339,6 @@ a:hover {
   }
 
   .contact-item {
-    font-size: 0.85rem;
+    font-size: 0.8rem;
   }
 }
