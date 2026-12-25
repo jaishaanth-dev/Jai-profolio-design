@@ -4,124 +4,52 @@
   box-sizing: border-box;
 }
 
-body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
-    Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background: #f5f7fa;
-}
-
-.home {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 100vh;
-  text-align: center;
-}
-
-h1 {
-  color: #333;
-  margin-bottom: 1rem;
-}
-
-p {
-  color: #666;
-}
-
-/* Loading Screen */
-.loading-screen {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 100vh;
-  background: #f5f7fa;
-}
-
-.loader {
-  width: 40px;
-  height: 40px;
-  border: 3px solid #e5e7eb;
-  border-top-color: #2d5a87;
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* Scrollbar Styling */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #c1c1c1;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #a1a1a1;
-}
-
-/* Links */
-a {
-  color: #2d5a87;
-  text-decoration: none;
-}
-
-a:hover {
-  text-decoration: underline;
-}
-
-/* ==================== HERO SECTION ==================== */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root {
+  --paper: #fafafa;
+  --ink: #0a0a0a;
+  --gray: #d8d8d5;
+  --soft: #5d5d66;
+  --line: #b9b9b4;
+  --glow: #1d2bff;
+  --focus: #1d2bff;
+  --pink: #f7a8f2;
+  --green: #5ee38a;
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-    Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: #000000;
-  color: #ffffff;
+  background: var(--gray);
+  color: var(--ink);
   overflow-x: hidden;
 }
 
 a {
-  color: #ffffff;
+  color: inherit;
   text-decoration: none;
 }
 
-a:hover {
-  text-decoration: underline;
-}
-
-/* Hero Section - Full screen with Three.js background */
+/* ==================== HERO SECTION ==================== */
 .hero {
-  min-height: 100vh;
-  width: 100vw;
   position: relative;
+  min-height: 100svh;
+  width: 100vw;
+  /* Exact reference background: cream with green + pink radial glows */
+  background:
+    radial-gradient(circle at 10% 6%, rgba(94, 227, 138, 0.2), transparent 38%),
+    radial-gradient(circle at 94% 12%, rgba(247, 168, 242, 0.34), transparent 42%),
+    #f6f2e9;
+  color: var(--ink);
   overflow: hidden;
-  background: #000000;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: center;
   text-align: center;
-  padding: 0 1rem;
+  padding: 90px 22px 26px;
+  cursor: crosshair;
 }
 
 /* Canvas wrap behind content */
@@ -145,32 +73,35 @@ a:hover {
   display: block;
 }
 
-/* Content overlay - sits on top of canvas */
+/* Content overlay on top of canvas */
 .hero-content-overlay {
   position: relative;
   z-index: 10;
   pointer-events: auto;
-  max-width: 700px;
+  max-width: min(60ch, calc(100% - 44px));
 }
 
-/* Navigation - matches reference site top bar */
+/* Navigation - fixed top bar like reference */
 .hero-nav {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  padding: 1.5rem 2rem;
-  z-index: 20;
+  gap: 16px;
+  padding: calc(env(safe-area-inset-top, 0px) + 16px) 22px 0;
+  color: #fff;
+  mix-blend-mode: difference;
+  font-weight: 700;
+  font-size: 1.15rem;
+  padding-bottom: 14px;
   pointer-events: auto;
 }
 
 .nav-brand {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #fff;
   letter-spacing: -0.5px;
 }
 
@@ -181,16 +112,15 @@ a:hover {
 }
 
 .nav-links li a {
-  color: #888;
+  color: #fff;
   font-size: 0.85rem;
   font-weight: 400;
   letter-spacing: 0.5px;
   transition: color 0.3s ease;
-  text-decoration: none;
 }
 
 .nav-links li a:hover {
-  color: #ffffff;
+  color: var(--pink);
 }
 
 .nav-actions {
@@ -203,16 +133,14 @@ a:hover {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: #888;
+  color: #fff;
   font-size: 0.8rem;
   font-weight: 400;
   transition: color 0.3s ease;
-  text-decoration: none;
 }
 
 .nav-github:hover {
-  color: #ffffff;
-  text-decoration: none;
+  color: var(--pink);
 }
 
 /* Hero Content */
@@ -220,89 +148,133 @@ a:hover {
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 4px;
-  color: #888;
+  color: var(--soft);
   margin-bottom: 1rem;
   font-weight: 400;
 }
 
 .hero-name {
-  font-size: clamp(3rem, 10vw, 6rem);
-  font-weight: 900;
-  color: #ffffff;
-  margin: 0.5rem 0 1.5rem 0;
-  line-height: 1;
-  letter-spacing: -3px;
+  font: 800 clamp(5rem, 19vw, 17rem) / 0.82 'Inter Tight', sans-serif;
+  letter-spacing: -0.055em;
+  margin: 0;
+  text-transform: lowercase;
+  position: relative;
+  z-index: 1;
   font-style: italic;
 }
 
 .hero-subtitle {
   font-size: 1rem;
-  color: #666;
-  margin-bottom: 3rem;
+  color: #6d6d78;
+  margin: 1.5rem 0 3rem 0;
   font-weight: 300;
   letter-spacing: 1px;
 }
 
-/* Categories - pill tags like reference site */
+/* Categories - pill tags like reference */
 .hero-categories {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%);
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
   justify-content: center;
-  margin-bottom: 4rem;
+  align-items: center;
+  gap: 8px 0.95em;
+  width: max-content;
+  max-width: calc(100% - 40px);
+  margin: 0;
+  font: 600 clamp(0.86rem, 0.98vw, 1rem) / 1.2 'Work Sans Line', 'Work Sans',
+    'Helvetica Neue', Helvetica, Arial, sans-serif;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #1d1c21;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease 0.3s;
+}
+
+.hero-categories:before,
+.hero-categories:after {
+  content: '';
+  flex: none;
+  width: clamp(36px, 5vw, 84px);
+  height: 1px;
+  background: linear-gradient(90deg, #1d1c2100, #1d1c216b);
+}
+
+.hero-categories:after {
+  background: linear-gradient(90deg, #1d1c216b, #1d1c2100);
+}
+
+.hero-categories:before {
+  margin-right: 0.35em;
+}
+
+.hero-categories:after {
+  margin-left: 0.15em;
 }
 
 .category-tag {
-  padding: 0.5rem 1rem;
+  pointer-events: auto;
+  cursor: default;
+  transition: color 0.35s ease;
+  display: inline-block;
+  margin: 4px 6px;
+  padding: 4px 12px;
   border: 1px solid #333;
   border-radius: 4px;
   font-size: 0.8rem;
-  color: #888;
-  font-weight: 400;
+  color: #6d6d78;
   background: transparent;
-  transition: all 0.3s ease;
-  cursor: default;
 }
 
 .category-tag:hover {
-  border-color: #ffffff;
-  color: #ffffff;
+  border-color: var(--ink);
+  color: var(--ink);
 }
 
 /* Contact Info */
 .hero-contact {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  align-items: center;
-  margin-top: 2rem;
+  position: absolute;
+  left: 22px;
+  margin: 0;
+  max-width: min(60ch, calc(100% - 44px));
+  font-weight: 500;
+  font-size: clamp(1rem, 1.3vw, 1.18rem);
+  line-height: 1.5;
+  color: var(--ink);
+  z-index: 1;
+  pointer-events: none;
+  text-wrap: pretty;
+  margin-top: 4rem;
 }
 
 .contact-item {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  color: #888;
+  color: #6d6d78;
   font-size: 0.85rem;
   transition: color 0.3s ease;
   text-decoration: none;
+  margin-bottom: 0.75rem;
 }
 
 .contact-item:hover {
-  color: #ffffff;
-}
-
-.contact-item svg {
-  flex-shrink: 0;
+  color: var(--ink);
 }
 
 .contact-github {
-  color: #888;
+  color: #6d6d78;
   font-weight: 400;
 }
 
 .contact-github:hover {
-  color: #ffffff;
+  color: var(--ink);
   text-decoration: none;
 }
 
@@ -331,7 +303,8 @@ a:hover {
   }
 
   .hero-categories {
-    gap: 0.6rem;
+    gap: 5px 0.7em;
+    max-width: calc(100% - 20px);
   }
 
   .category-tag {
