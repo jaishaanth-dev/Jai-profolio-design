@@ -1,11 +1,13 @@
-import React, { useRef, useEffect, useState } from 'react'
+import React, { useRef, useEffect } from 'react'
 import * as THREE from 'three'
+import { Github, Mail, MapPin, ArrowRight } from 'lucide-react'
 
 const HERO_CONFIG = {
   name: 'Jai',
+  role: 'Product Designer & Frontend Developer',
   intro: 'hello, my name is',
-  subtitle: 'Side A · 07 records',
-  categories: ['Branding', 'Packaging', 'UI/UX', 'Illustration', 'Publication & Editorial'],
+  tagline: 'Building digital products that are simple, useful, and beautiful.',
+  categories: ['Product Design', 'Frontend Development', 'UI/UX', 'React', 'Node.js'],
   location: 'India',
   email: '',
   github: 'jaishaanth-dev',
@@ -13,23 +15,20 @@ const HERO_CONFIG = {
   linkedin: null,
 
   navLinks: [
-    { label: 'Home', href: '#top' },
     { label: 'Work', href: '#work' },
     { label: 'About', href: '#about' },
-    { label: 'Say hi', href: '#say' },
+    { label: 'Contact', href: '#contact' },
   ],
 }
 
 export default function Hero() {
   const canvasRef = useRef(null)
-  const [ready, setReady] = useState(false)
 
   useEffect(() => {
     if (!canvasRef.current) return
 
     const canvas = canvasRef.current
     const scene = new THREE.Scene()
-    scene.fog = new THREE.FogExp2(0xf6f2e9, 0.02)
 
     const camera = new THREE.PerspectiveCamera(
       45,
@@ -37,7 +36,7 @@ export default function Hero() {
       0.1,
       100
     )
-    camera.position.set(0, 0, 7)
+    camera.position.set(0, 0, 6)
 
     const renderer = new THREE.WebGLRenderer({
       canvas,
@@ -47,93 +46,83 @@ export default function Hero() {
     })
     renderer.setSize(canvas.clientWidth, canvas.clientHeight)
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
-    renderer.setClearColor(0xf6f2e9, 0)
+    renderer.setClearColor(0xffffff, 0)
 
     // ---- Lights ----
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.4)
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.5)
     scene.add(ambientLight)
 
-    const pointLight = new THREE.PointLight(0xffffff, 0.6)
+    const pointLight = new THREE.PointLight(0xffffff, 0.8)
     pointLight.position.set(5, 5, 10)
     scene.add(pointLight)
 
-    // ---- Vinyl Record 3D (cream themed) ----
-    const recordGroup = new THREE.Group()
+    // ---- Abstract 3D Shape - professional floating geometry ----
+    const group = new THREE.Group()
 
-    // Outer disc - cream paper color
-    const outerDiscGeo = new THREE.CircleGeometry(2.4, 64)
-    const outerDiscMat = new THREE.MeshStandardMaterial({
-      color: 0xf6f2e9,
-      roughness: 0.8,
-      metalness: 0.1,
-    })
-    const outerDisc = new THREE.Mesh(outerDiscGeo, outerDiscMat)
-    recordGroup.add(outerDisc)
-
-    // Inner label - dark ink
-    const innerLabelGeo = new THREE.CircleGeometry(0.85, 32)
-    const innerLabelMat = new THREE.MeshStandardMaterial({
-      color: 0x0a0a0a,
-      roughness: 0.9,
-      metalness: 0.1,
-    })
-    const innerLabel = new THREE.Mesh(innerLabelGeo, innerLabelMat)
-    recordGroup.add(innerLabel)
-
-    // Center hole - pink accent
-    const centerHoleGeo = new THREE.RingGeometry(0.2, 0.35, 32)
-    const centerHoleMat = new THREE.MeshStandardMaterial({
-      color: 0xf7a8f2,
-      roughness: 0.4,
-      metalness: 0.6,
-    })
-    const centerHole = new THREE.Mesh(centerHoleGeo, centerHoleMat)
-    recordGroup.add(centerHole)
-
-    // Grooves - concentric rings
-    const grooveGroup = new THREE.Group()
-    const grooveMat = new THREE.MeshStandardMaterial({
-      color: 0xe8e4da,
-      roughness: 1,
-      metalness: 0,
-      side: THREE.DoubleSide,
-    })
-    for (let r = 0.45; r < 2.3; r += 0.04) {
-      const grooveGeo = new THREE.RingGeometry(r, r + 0.006, 128)
-      const groove = new THREE.Mesh(grooveGeo, grooveMat)
-      grooveGroup.add(groove)
-    }
-    recordGroup.add(grooveGroup)
-
-    // Inner spindle - dark
-    const spindleGeo = new THREE.CylinderGeometry(0.1, 0.1, 0.12, 32)
-    const spindleMat = new THREE.MeshStandardMaterial({
-      color: 0x333333,
-      metalness: 0.8,
+    // Icosahedron (clean, modern)
+    const geo1 = new THREE.IcosahedronGeometry(1.2, 0)
+    const mat1 = new THREE.MeshStandardMaterial({
+      color: 0x2563eb,
       roughness: 0.3,
+      metalness: 0.4,
+      transparent: true,
+      opacity: 0.9,
     })
-    const spindle = new THREE.Mesh(spindleGeo, spindleMat)
-    spindle.rotation.x = Math.PI / 2
-    recordGroup.add(spindle)
+    const mesh1 = new THREE.Mesh(geo1, mat1)
+    mesh1.position.set(-1.5, 0.5, -2)
+    group.add(mesh1)
 
-    recordGroup.position.set(0, 0, -1.5)
-    recordGroup.rotation.x = -0.25
-    recordGroup.rotation.z = 0.15
-    scene.add(recordGroup)
+    // Octahedron
+    const geo2 = new THREE.OctahedronGeometry(0.9, 0)
+    const mat2 = new THREE.MeshStandardMaterial({
+      color: 0x10b981,
+      roughness: 0.4,
+      metalness: 0.3,
+      transparent: true,
+      opacity: 0.8,
+    })
+    const mesh2 = new THREE.Mesh(geo2, mat2)
+    mesh2.position.set(1.5, -0.5, -3)
+    group.add(mesh2)
 
-    // ---- Soft starfield particles ----
-    const particleCount = 200
+    // Torus (small accent)
+    const geo3 = new THREE.TorusGeometry(0.5, 0.12, 16, 32)
+    const mat3 = new THREE.MeshStandardMaterial({
+      color: 0xf59e0b,
+      roughness: 0.3,
+      metalness: 0.5,
+      transparent: true,
+      opacity: 0.7,
+    })
+    const mesh3 = new THREE.Mesh(geo3, mat3)
+    mesh3.position.set(0, 1.5, -4)
+    group.add(mesh3)
+
+    group.position.set(0, 0, -1)
+    scene.add(group)
+
+    // ---- Soft gradient particles ----
+    const particleCount = 150
     const particleGeo = new THREE.BufferGeometry()
     const particlePos = new Float32Array(particleCount * 3)
-    for (let i = 0; i < particleCount * 3; i++) {
-      particlePos[i] = (Math.random() - 0.5) * 25
+    const particleColors = new Float32Array(particleCount * 3)
+    const colors = [0x2563eb, 0x10b981, 0xf59e0b]
+    for (let i = 0; i < particleCount * 3; i += 3) {
+      particlePos[i] = (Math.random() - 0.5) * 20
+      particlePos[i + 1] = (Math.random() - 0.5) * 20
+      particlePos[i + 2] = (Math.random() - 0.5) * 10
+      const c = new THREE.Color(colors[Math.floor(Math.random() * colors.length)])
+      particleColors[i] = c.r
+      particleColors[i + 1] = c.g
+      particleColors[i + 2] = c.b
     }
     particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePos, 3))
+    particleGeo.setAttribute('color', new THREE.BufferAttribute(particleColors, 3))
     const particleMat = new THREE.PointsMaterial({
-      color: 0x5ee38a,
-      size: 0.015,
+      size: 0.02,
+      vertexColors: true,
       transparent: true,
-      opacity: 0.3,
+      opacity: 0.5,
     })
     const particles = new THREE.Points(particleGeo, particleMat)
     scene.add(particles)
@@ -142,14 +131,20 @@ export default function Hero() {
     let frameId
     function animate() {
       frameId = requestAnimationFrame(animate)
-
       const time = Date.now() * 0.001
 
-      recordGroup.rotation.y += 0.003
-      recordGroup.rotation.z += 0.001
-      recordGroup.position.y = Math.sin(time * 0.4) * 0.05
+      mesh1.rotation.y += 0.005
+      mesh1.rotation.x += 0.003
+      mesh1.position.y = Math.sin(time * 0.5) * 0.1
 
-      particles.rotation.y += 0.0003
+      mesh2.rotation.y -= 0.004
+      mesh2.rotation.z += 0.002
+      mesh2.position.y = Math.cos(time * 0.4) * 0.08
+
+      mesh3.rotation.x += 0.006
+      mesh3.position.y = Math.sin(time * 0.3) * 0.05
+
+      particles.rotation.y += 0.0005
 
       renderer.render(scene, camera)
     }
@@ -165,9 +160,6 @@ export default function Hero() {
     }
     window.addEventListener('resize', onResize)
 
-    // Mark ready after mount for animations
-    setReady(true)
-
     // ---- Cleanup ----
     return () => {
       cancelAnimationFrame(frameId)
@@ -181,17 +173,15 @@ export default function Hero() {
   }, [])
 
   return (
-    <section className={`hero ${ready ? 'ready' : ''}`} id="top">
-      {/* Custom crosshair cursor */}
-      <div className="hero-cursor" />
-
-      {/* Three.js canvas - vinyl record background */}
+    <section className="hero" id="top">
+      {/* Three.js canvas - abstract 3D background */}
       <div className="hero-canvas-wrap">
         <canvas ref={canvasRef} className="hero-canvas" />
       </div>
 
-      {/* Noise overlay texture */}
-      <div className="hero-noise" />
+      {/* Decorative gradient orbs */}
+      <div className="hero-orb orb-1" />
+      <div className="hero-orb orb-2" />
 
       <nav className="hero-nav">
         <div className="nav-brand">{HERO_CONFIG.name[0]}</div>
@@ -209,97 +199,61 @@ export default function Hero() {
             rel="noopener noreferrer"
             className="nav-github"
           >
-            github.com/{HERO_CONFIG.github}
+            <Github size={16} />
+            <span>GitHub</span>
           </a>
         </div>
       </nav>
 
-      {/* Categories at top center */}
-      <div className="hero-categories">
-        {HERO_CONFIG.categories.map((cat) => (
-          <span key={cat} className="category-tag">{cat}</span>
-        ))}
-      </div>
+      <div className="hero-content">
+        <p className="hero-intro">{HERO_CONFIG.intro}</p>
+        <h1 className="hero-name">{HERO_CONFIG.name}</h1>
+        <p className="hero-role">{HERO_CONFIG.role}</p>
+        <p className="hero-tagline">{HERO_CONFIG.tagline}</p>
 
-      {/* Name with animated underline (like reference .hi) */}
-      <div className="hero-name-wrap">
-        <span className="hero-name-label">{HERO_CONFIG.intro}</span>
-        <h1 className="hero-name">
-          <span className="hero-name-text">{HERO_CONFIG.name}</span>
-          <svg
-            className="hero-name-underline"
-            width="100%"
-            height="44"
-            viewBox="0 0 1000 44"
-            fill="none"
-          >
-            <path
-              className="hero-name-underline-path"
-              d="M10 38 Q500 38 990 38"
-              stroke="#f7a8f2"
-              strokeWidth="10"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeDasharray="1000"
-              strokeDashoffset="1000"
-            />
-            <path
-              className="hero-name-underline-path-2"
-              d="M10 38 Q500 38 990 38"
-              stroke="#f7a8f2"
-              strokeWidth="4"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              opacity="0.5"
-              strokeDasharray="1000"
-              strokeDashoffset="1000"
-            />
-          </svg>
-          <span className="hero-name-record">
-            {/* small record icon */}
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <circle cx="10" cy="10" r="8" fill="#0a0a0a" stroke="#0a0a0a" strokeWidth="1" />
-              <circle cx="10" cy="10" r="3" fill="#f7a8f2" stroke="#0a0a0a" strokeWidth="1" />
-              <circle cx="10" cy="10" r="0.7" fill="#0a0a0a" />
-            </svg>
-          </span>
-        </h1>
-        <p className="hero-subtitle">{HERO_CONFIG.subtitle}</p>
-      </div>
+        <div className="hero-categories">
+          {HERO_CONFIG.categories.map((cat) => (
+            <span key={cat} className="category-tag">{cat}</span>
+          ))}
+        </div>
 
-      {/* Bio on left */}
-      <div className="hero-bio">
-        <p className="hero-bio-lead">{HERO_CONFIG.name}</p>
-        <p className="hero-bio-text">
-          Designer based in {HERO_CONFIG.location}. Working across{' '}
-          <mark className="hero-bio-mark">Branding</mark>,{' '}
-          <mark className="hero-bio-mark">Packaging</mark>,{' '}
-          <mark className="hero-bio-mark">UI/UX</mark>,{' '}
-          <mark className="hero-bio-mark">Illustration</mark>, and{' '}
-          <mark className="hero-bio-mark">Publication & Editorial</mark>.
-        </p>
-      </div>
-
-      {/* Contact on left bottom */}
-      <div className="hero-contact">
-        {HERO_CONFIG.github && (
+        <div className="hero-actions">
           <a
             href={`https://github.com/${HERO_CONFIG.github}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="contact-item contact-github"
+            className="btn btn-primary"
           >
-            github.com/{HERO_CONFIG.github}
+            View my work <ArrowRight size={18} />
           </a>
-        )}
-        {HERO_CONFIG.location && (
-          <div className="contact-item contact-location">
-            {HERO_CONFIG.location}
-          </div>
-        )}
-      </div>
+        </div>
 
-      <div className="hero-content-overlay" />
+        <div className="hero-contact">
+          {HERO_CONFIG.email && (
+            <a href={`mailto:${HERO_CONFIG.email}`} className="contact-item">
+              <Mail size={14} />
+              <span>{HERO_CONFIG.email}</span>
+            </a>
+          )}
+          {HERO_CONFIG.github && (
+            <a
+              href={`https://github.com/${HERO_CONFIG.github}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-item contact-github"
+            >
+              <Github size={14} />
+              <span>github.com/{HERO_CONFIG.github}</span>
+            </a>
+          )}
+          {HERO_CONFIG.location && (
+            <div className="contact-item contact-location">
+              <MapPin size={14} />
+              <span>{HERO_CONFIG.location}</span>
+            </div>
+          )}
+        </div>
+      </div>
     </section>
   )
 }
